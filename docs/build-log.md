@@ -49,3 +49,9 @@ Next steps
 I added the personal access code to the git global config by using **git config --global credential.helper store**
 
 this addition to the log is the test to see if it works
+
+that didnt seem to work 
+
+I checked it with **cat ~/.git-credentials
+and it seemed to show the personal access key stored
+
