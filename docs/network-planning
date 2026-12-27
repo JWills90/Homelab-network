@@ -1,0 +1,27 @@
+Homelab Network
+
+I'm building a home network to learn, keep my smart devices separate, and block ads.
+
+My initial objectives 
+* Separate my Nursery IoT devices from the main network
+* Block ads across the house
+* Have a safe place to practice networking
+
+Equipment I'm Using
+* Raspberry Pi 400 (4GB)
+* 5-port managed smart switch
+* Cisco router
+
+Options I Looked At
+1. Cisco Gateway (Router on a Stick) — `PC > Smart Switch > Cisco Router > Plusnet Hub`
+2. Smart Switch + Pi as Core — `PC > Smart Switch (with Pi) > Plusnet Hub`
+3. Cisco as Isolated Sandbox — `Lab PC > Cisco Router > Smart Switch` *(main net stays on Plusnet Hub)*
+4. Modern VLAN Router/Firewall — `PC > Smart Switch > Modern Router/Firewall > Plusnet Hub`
+
+What I Decided
+I'm going with **Smart Switch + Pi as Core** for the house, and keeping the **Cisco router separate** just for playing around with lab configs. 
+
+Putting the Cisco router in the main path would cap my speed at 100 Mbps, and I don't want to buy a new VLAN router right now. This way the house stays at full speed, I still get Pi-hole ad-blocking, and I can break things in the sandbox without taking down the Wi-Fi.
+
+---
+Full setup notes are in `docs/build-log.md`.
