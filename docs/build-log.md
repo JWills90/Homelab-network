@@ -26,3 +26,21 @@ Fix: Changed the username in ConnectBot to johnwilliams (all lowercase, no space
 
 Result
 Passwordless SSH login works from my phone to `johnwilliams@192.168.1.***`.
+
+## 2026-12-27 - Wiring & Switch Troubleshooting
+
+Today I tried wiring up the Plusnet Hub Two, the TP-Link TL-SG105E switch, and the Raspberry Pi 400.
+
+What worked
+SSH to the Pi works fine. Plugging straight into Port 1 on the Hub brought eth0 up right away with IP 192.168.1.65, so the Hub ports and cables are both good.
+
+The problem
+The switch only showed its green Power light with no port lights. With the switch in the middle, the Pi showed NO-CARRIER. A loopback test (Port 1 to Port 2) also stayed dark.
+
+What I found
+The switch needs 9V 0.6A power, but the DVE plug was only 5V 0.5A. I tested a universal adapter (L06BR) set to 9V and still got no port lights. It could be a bad tip or a faulty switch.
+
+Next steps
+- Check at work for a 9V 0.6A (or higher) plug.
+- If that fails, replace the switch (around £21).
+- Leave the Pi plugged straight into the Hub for now and move on to the static IP and Pi-hole setup.
