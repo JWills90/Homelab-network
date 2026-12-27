@@ -25,4 +25,4 @@ Problem: I checked the logs (sudo journalctl -u ssh -n 10 --no-pager) and saw In
 Fix: Changed the username in ConnectBot to johnwilliams (all lowercase, no space).
 
 Result
-✅ Passwordless SSH login works from my phone to `johnwilliams@192.168.1.***`.
+Passwordless SSH login works from my phone to `johnwilliams@192.168.1.***`.
