@@ -44,3 +44,8 @@ Next steps
 - Check at work for a 9V 0.6A (or higher) plug.
 - If that fails, replace the switch (around £21).
 - Leave the Pi plugged straight into the Hub for now and move on to the static IP and Pi-hole setup.
+##adding authentication for git##
+
+I added the personal access code to the git global config by using **git config --global credential.helper store**
+
+this addition to the log is the test to see if it works
