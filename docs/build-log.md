@@ -27,9 +27,9 @@ Fix: Changed the username in ConnectBot to johnwilliams (all lowercase, no space
 Result
 Passwordless SSH login works from my phone to `johnwilliams@192.168.1.***`.
 
-## 2026-12-27 - Wiring & Switch Troubleshooting
+## Wiring & Switch Troubleshooting
 
-Today I tried wiring up the Plusnet Hub Two, the TP-Link TL-SG105E switch, and the Raspberry Pi 400.
+Today I tried wiring up the Plusnet Hub to the TP-Link TL-SG105E switch, and the Raspberry Pi 400.
 
 What worked
 SSH to the Pi works fine. Plugging straight into Port 1 on the Hub brought eth0 up right away with IP 192.168.1.65, so the Hub ports and cables are both good.
@@ -44,14 +44,19 @@ Next steps
 - Check at work for a 9V 0.6A (or higher) plug.
 - If that fails, replace the switch (around £21).
 - Leave the Pi plugged straight into the Hub for now and move on to the static IP and Pi-hole setup.
-##adding authentication for git##
+
+## Adding authentication for git ##
 
 I added the personal access code to the git global config by using **git config --global credential.helper store**
 
-this addition to the log is the test to see if it works
+Next steps
+This addition to the log is the test to see if it works
 
-that didnt seem to work 
+What I found 
+That didnt seem to work 
 
 I checked it with **cat ~/.git-credentials
 and it seemed to show the personal access key stored
+
+Upon a further commit to git I found that it worked and no longer required the personal access key
 
