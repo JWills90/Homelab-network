@@ -60,3 +60,19 @@ and it seemed to show the personal access key stored
 
 Upon a further commit to git I found that it worked and no longer required the personal access key
 
+
+## Static IP Configuration
+
+Configured a permanent static IP on the Raspberry Pi 400 (`eth0`) using NetworkManager (`nmcli`).
+
+What I did
+1. Checked the active connection name with `nmcli connection show` and found `netplan-eth0`.
+2. Set the static IP, gateway, and DNS with:
+   `sudo nmcli connection modify netplan-eth0 ipv4.method manual ipv4.addresses 192.168.1.65/24 ipv4.gateway 192.168.1.254 ipv4.dns 192.168.1.254`
+3. Activated the connection with `sudo nmcli connection up netplan-eth0`.
+
+What I found
+`ip a show eth0` confirmed `192.168.1.65/24` is locked in with `valid_lft forever`. Running `ping -c 3 192.168.1.254` returned 0% packet loss (~0.66 ms avg).
+
+Next steps
+- Install Pi-hole on the Raspberry Pi 400.
