@@ -76,3 +76,19 @@ What I found
 
 Next steps
 - Install Pi-hole on the Raspberry Pi 400.
+
+## 2026-12-28 — Pi-hole Install & Device Testing
+
+What I Did
+- Installed Pi-hole on the Raspberry Pi 400 (`192.168.1.65`) using `curl -sSL https://install.pi-hole.net | bash`.
+- Went with `eth0`, the default upstream DNS, StevenBlack's blocklist, query logging on, and privacy mode `0` (Show everything).
+- Checked the admin dashboard works at `http://192.168.1.65:80/admin`.
+- Switched DNS manually to `192.168.1.65` on my Android to test it over home Wi-Fi.
+
+Notes
+- Manual DNS on my phone is per Wi-Fi network, so it goes back to normal automatically on 4G/5G or away from home.
+- Learned that Pi-hole blocks website banners, mobile game ads, and tracking, but can't stop video ads inside apps like YouTube or Netflix since they come from the same domain as the video.
+
+Next Steps
+- Test how well the ad blocking is working on my Android first before rolling it out across the whole house using the canary deployment.
+
