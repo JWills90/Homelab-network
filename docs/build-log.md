@@ -92,3 +92,11 @@ Notes
 Next Steps
 - Test how well the ad blocking is working on my Android first before rolling it out across the whole house using the canary deployment.
 
+
+## 2026-12-31 – Docker, Uptime Kuma & ntfy Alerts
+- Installed Docker Engine via the official `get.docker.com` script and added user to the `docker` group.
+- Deployed **Uptime Kuma v2** (`louislam/uptime-kuma:2`) in Docker on port `3001` with persistent volume `uptime-kuma:/app/data` and `--restart=unless-stopped`.
+- Created 4 monitors: **Plusnet Hub** (`192.168.1.254` Ping), **Internet** (`1.1.1.1` Ping), **Raspberry Pi** (`192.168.1.65` Ping), and **Pi-hole DNS** (`google.com` via `192.168.1.65`).
+- Connected **ntfy** push notifications to my phone and verified real `Down` / `Up` alerts across all 4 monitors using Upside Down Mode.
+- Fixed a quick image name typo during deploy (`louiselam` → `louislam`).
+
