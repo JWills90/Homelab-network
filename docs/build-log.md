@@ -27,8 +27,7 @@ Fix: Changed the username in ConnectBot to johnwilliams (all lowercase, no space
 Result
 Passwordless SSH login works from my phone to `johnwilliams@192.168.1.***`.
 
-## Wiring & Switch Troubleshooting
-
+## Wiring & Switch Troubleshooting ##
 Today I tried wiring up the Plusnet Hub to the TP-Link TL-SG105E switch, and the Raspberry Pi 400.
 
 What worked
@@ -46,7 +45,6 @@ Next steps
 - Leave the Pi plugged straight into the Hub for now and move on to the static IP and Pi-hole setup.
 
 ## Adding authentication for git ##
-
 I added the personal access code to the git global config by using **git config --global credential.helper store**
 
 Next steps
@@ -62,7 +60,6 @@ Upon a further commit to git I found that it worked and no longer required the p
 
 
 ## Static IP Configuration
-
 Configured a permanent static IP on the Raspberry Pi 400 (`eth0`) using NetworkManager (`nmcli`).
 
 What I did
@@ -78,7 +75,6 @@ Next steps
 - Install Pi-hole on the Raspberry Pi 400.
 
 ## 2026-12-28 — Pi-hole Install & Device Testing
-
 What I Did
 - Installed Pi-hole on the Raspberry Pi 400 (`192.168.1.65`) using `curl -sSL https://install.pi-hole.net | bash`.
 - Went with `eth0`, the default upstream DNS, StevenBlack's blocklist, query logging on, and privacy mode `0` (Show everything).
@@ -101,9 +97,15 @@ Next Steps
 - Fixed a quick image name typo during deploy (`louiselam` → `louislam`).
 
 ## 01/01/2027 – NetAlertX Setup
-
 - Deployed NetAlertX in Docker on the Raspberry Pi 400 (`raspberrypi`).
 - Set a dashboard password to lock down access.
 - Checked name discovery plugins are active (`AVAHISCAN`/mDNS, `NBTSCAN`, `NSLOOKUP`, `DIGSCAN`).
 - Tested `ntfy` notifications — alerts are working for new, connected, and disconnected devices.
 - **Next step:** Review the baseline tomorrow, clear the "New devices" counter, and label any unknown devices.
+
+## 01/01/2027 – Beszel Monitoring
+- Deployed Beszel Hub and Agent in Docker on Raspberry Pi (`raspberrypi`).
+- Set up admin authentication and configured dashboard password.
+- Linked local Pi agent with host IP `127.0.0.1` and API port `45876`.
+- Confirmed live CPU, RAM, and disk metrics are reporting properly in the dashboard.
+- **Next step:** Investigate the high disk usage (`91%`) to see what is filling up the storage.
