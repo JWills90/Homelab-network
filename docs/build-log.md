@@ -109,3 +109,25 @@ Next Steps
 - Linked local Pi agent with host IP `127.0.0.1` and API port `45876`.
 - Confirmed live CPU, RAM, and disk metrics are reporting properly in the dashboard.
 - **Next step:** Investigate the high disk usage (`91%`) to see what is filling up the storage.
+# Pi 400 SSD Upgrade & Backup
+
+**Date:** 1 Jan 2027
+
+**The Problem**
+My 16GB SD card hit **91% full** (only 1.3GB left) from running Docker and OS updates.
+
+**What I Used**
+Instead of buying new kit, I reused an **ORICO 2-bay dock** (externally powered) and **two 256GB Ortial SSDs** I already had.
+
+**What I Did**
+1. Plugged the dock into the Pi 400 USB 3.0 port and unmounted the old Windows partitions on `sda`.
+2. Installed `rpi-clone` and cloned the whole SD card over to `sda` (took about 8 mins).
+3. Shut down, took out the SD card, and booted straight off the SSD.
+
+**Result**
+* **Before:** 15GB total / 91% full
+* **After:** 234GB total / 6% full (210GB free)
+
+**Next / Backup**
+* Kept the **16GB SD card** safe as a ready-to-go spare backup.
+* Kept the **second 256GB SSD** (`sdb`) free to set up for automated backups later.
