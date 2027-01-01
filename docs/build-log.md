@@ -100,3 +100,10 @@ Next Steps
 - Connected **ntfy** push notifications to my phone and verified real `Down` / `Up` alerts across all 4 monitors using Upside Down Mode.
 - Fixed a quick image name typo during deploy (`louiselam` → `louislam`).
 
+## 01/01/2027 – NetAlertX Setup
+
+- Deployed NetAlertX in Docker on the Raspberry Pi 400 (`raspberrypi`).
+- Set a dashboard password to lock down access.
+- Checked name discovery plugins are active (`AVAHISCAN`/mDNS, `NBTSCAN`, `NSLOOKUP`, `DIGSCAN`).
+- Tested `ntfy` notifications — alerts are working for new, connected, and disconnected devices.
+- **Next step:** Review the baseline tomorrow, clear the "New devices" counter, and label any unknown devices.
