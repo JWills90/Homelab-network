@@ -131,3 +131,16 @@ Instead of buying new kit, I reused an **ORICO 2-bay dock** (externally powered)
 **Next / Backup**
 * Kept the **16GB SD card** safe as a ready-to-go spare backup.
 * Kept the **second 256GB SSD** (`sdb`) free to set up for automated backups later.
+# Automated SSD Backup & Cron Setup
+
+**Date:** 1 Jan 2027
+
+**Goal**
+Use my second 256GB SSD (`sdb`) as a live, bootable backup of my main Pi 400 drive (`sda`) that updates itself every week.
+
+**What I Did**
+1. Ran `sudo umount /dev/sdb*` to clear the old mounts on `sdb`.
+2. Cloned `sda` to `sdb` using `sudo rpi-clone sdb` (took **3 mins 25 secs** SSD-to-SSD).
+3. Added a root `cron` job to sync changes silently every **Sunday at 3:00 AM**:
+   ```text
+   0 3 * * 0 /usr/local/sbin/rpi-clone sdb -q
