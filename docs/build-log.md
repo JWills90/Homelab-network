@@ -144,3 +144,19 @@ Use my second 256GB SSD (`sdb`) as a live, bootable backup of my main Pi 400 dri
 3. Added a root `cron` job to sync changes silently every **Sunday at 3:00 AM**:
    ```text
    0 3 * * 0 /usr/local/sbin/rpi-clone sdb -q
+# Fixing NetAlertX Notification Spam
+
+**Date:** 1 Jan 2027
+
+**The Problem**
+My phone was getting flooded with NetAlertX notifications every 5 to 15 minutes. Every time a device with a randomized MAC address (like a phone or tablet) woke up and reconnected to the Wi-Fi, I got an "Events: Connected" alert.
+
+**What I Did**
+1. Opened the NetAlertX web dashboard and went to **Settings**.
+2. Used the filter box to search for `INCLUDED_SECTIONS`.
+3. Removed the `events` tag from **`NTFPRCS_INCLUDED_SECTIONS`**, leaving only `new_devices` and `down_devices`.
+4. Unchecked **`NEWDEV_devAlertEvents`** so new devices don't turn event alerts back on automatically.
+5. Hit **Save**.
+
+**Result**
+The repeat pings have stopped. I'll now only get alerted if something brand new joins the network or an important device goes offline.
