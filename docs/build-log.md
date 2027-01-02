@@ -160,3 +160,15 @@ My phone was getting flooded with NetAlertX notifications every 5 to 15 minutes.
 
 **Result**
 The repeat pings have stopped. I'll now only get alerted if something brand new joins the network or an important device goes offline.
+# Homelab Housekeeping: NetAlertX & Backup Logging
+
+**Date:** 2 Jan 2027
+
+Did a quick 15-minute tidy-up on the Pi 400 and NetAlertX.
+
+**What I Did**
+1. **NetAlertX fixes:** Updated `REPORT_DASHBOARD_URL` to `http://192.168.1.65:20211` and set `TIMEZONE` to `Europe/London` so alerts have working links and the right time.
+2. **Cleared the `fstab` hint:** Ran `sudo systemctl daemon-reload` so `systemd` picks up the new SSD drive IDs and stops showing that reminder.
+3. **Backup log:** Updated my Sunday 3:00 AM `cron` job to write the date and time to `~/backup.log` when `rpi-clone` finishes cleanly:
+   ```text
+   0 3 * * 0 /usr/local/sbin/rpi-clone sdb -q && date >> /home/johnwilliams/backup.log
