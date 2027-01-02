@@ -172,3 +172,22 @@ Did a quick 15-minute tidy-up on the Pi 400 and NetAlertX.
 3. **Backup log:** Updated my Sunday 3:00 AM `cron` job to write the date and time to `~/backup.log` when `rpi-clone` finishes cleanly:
    ```text
    0 3 * * 0 /usr/local/sbin/rpi-clone sdb -q && date >> /home/johnwilliams/backup.log
+# Setting Up UFW Firewall on the Pi 400
+
+**Date:** 2 Jan 2027
+
+**Why I Did It**
+My Plusnet Hub already blocks outside internet traffic, but I wanted to add a local firewall (`ufw`) directly on the Pi 400 for extra protection from other devices on the network.
+
+**What I Did**
+1. Installed `ufw` (`sudo apt install ufw -y`).
+2. Set the default rules to block all incoming traffic and allow outgoing traffic.
+3. Opened the three ports I actually need **before** turning the firewall on (so I didn't lock myself out):
+   - `22/tcp` for SSH
+   - `20211/tcp` for NetAlertX
+   - `8090/tcp` for Beszel
+4. Enabled `ufw` (`sudo ufw enable`) so it starts automatically on boot.
+5. Checked `sudo ufw status numbered` to confirm the rules were active.
+
+**Result**
+The firewall is now up and running on startup, keeping the Pi locked down to just SSH, NetAlertX, and Beszel.
