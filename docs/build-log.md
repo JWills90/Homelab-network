@@ -191,3 +191,11 @@ My Plusnet Hub already blocks outside internet traffic, but I wanted to add a lo
 
 **Result**
 The firewall is now up and running on startup, keeping the Pi locked down to just SSH, NetAlertX, and Beszel.
+**Update (11:57 AM) — Fixed Blocked Pi-hole DNS**
+Right after enabling `ufw`, Uptime-Kuma alerted that Pi-hole DNS was down (`queryA ETIMEOUT`). Because I only opened ports `22`, `20211`, and `8090`, the firewall blocked port `53`.
+
+**Fix**
+- Ran `sudo ufw allow 53 comment 'Pi-hole DNS'` to open TCP and UDP port `53` for DNS traffic.
+
+**Result**
+Verified with `sudo ufw status numbered` and waited for Uptime-Kuma to report Pi-hole DNS back up. Good real-world reminder to double-check DNS ports when turning on a firewall.
